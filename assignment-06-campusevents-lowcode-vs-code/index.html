@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CampusEvents – Event Registration</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; color: #1f2937; }
+  h1 { font-size: 22px; } table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+  td, th { border: 1px solid #d1d5db; padding: 6px 10px; text-align: left; font-size: 14px; }
+  th { background: #f3f4f6; } form { display: grid; grid-template-columns: 140px 1fr; gap: 10px; }
+  input, select { padding: 6px; font-size: 14px; } button { grid-column: 2; padding: 8px; background: #2563eb; color: #fff; border: 0; border-radius: 6px; font-size: 14px; }
+  .result { margin-top: 18px; padding: 12px; border-radius: 6px; font-size: 14px; }
+  .ok { background: #dcfce7; border: 1px solid #16a34a; } .err { background: #fee2e2; border: 1px solid #dc2626; }
+</style>
+</head>
+<body>
+<h1>CampusEvents — Event Registration (code-based)</h1>
+<table><thead><tr><th>ID</th><th>Event</th><th>Seats left</th></tr></thead><tbody id="events"></tbody></table>
+<form id="f" novalidate>
+  <label for="name">Full name</label><input id="name" autocomplete="off">
+  <label for="email">Email</label><input id="email" autocomplete="off">
+  <label for="eventId">Event ID</label><input id="eventId" placeholder="EV101">
+  <label for="tickets">Tickets (1–4)</label><input id="tickets" value="1">
+  <button type="submit">Register</button>
+</form>
+<div id="result" role="status" aria-live="polite"></div>
+<script src="src/data.js"></script>
+<script src="src/validation.js"></script>
+<script src="src/registration.js"></script>
+<script src="src/view.js"></script>
+<script>
+  const state = createState();
+  const $ = id => document.getElementById(id);
+  renderEvents($("events"), state);
+  $("f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const result = register(state, { name: $("name").value, email: $("email").value, eventId: $("eventId").value, tickets: $("tickets").value });
+    renderResult($("result"), result);
+    renderEvents($("events"), state);
+  });
+</script>
+</body>
+</html>
