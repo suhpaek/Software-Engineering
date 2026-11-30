@@ -1,0 +1,60 @@
+[
+  { "id": "T01", "category": "Normal", "title": "Valid registration, 2 tickets",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "2" } ],
+    "expect": { "status": "CONFIRMED", "code": "EV102-0001", "remaining": 48 } },
+
+  { "id": "T02", "category": "Boundary", "title": "Maximum tickets per request (4)",
+    "steps": [ { "name": "Timur Sample", "email": "timur@example.org", "eventId": "ev102", "tickets": "4" } ],
+    "expect": { "status": "CONFIRMED", "code": "EV102-0001", "remaining": 46 } },
+
+  { "id": "T03", "category": "Boundary", "title": "Take exactly the last 2 seats",
+    "steps": [ { "name": "Aliya Test", "email": "aliya@example.com", "eventId": "EV101", "tickets": "2" } ],
+    "expect": { "status": "CONFIRMED", "code": "EV101-0001", "remaining": 0 } },
+
+  { "id": "T04", "category": "Boundary / error", "title": "Request 3 when only 2 seats left",
+    "steps": [ { "name": "Aliya Test", "email": "aliya@example.com", "eventId": "EV101", "tickets": "3" } ],
+    "expect": { "status": "REJECTED", "error": "Not enough seats: 2 left." } },
+
+  { "id": "T05", "category": "Invalid input", "title": "Tickets = 0 and tickets = 5 are rejected",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "5" } ],
+    "expect": { "status": "REJECTED", "error": "Tickets must be a whole number from 1 to 4." } },
+
+  { "id": "T06", "category": "Invalid input", "title": "Non-integer tickets \"2.5\"",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "2.5" } ],
+    "expect": { "status": "REJECTED", "error": "Tickets must be a whole number from 1 to 4." } },
+
+  { "id": "T07", "category": "Invalid input", "title": "Malformed email",
+    "steps": [ { "name": "Dana Example", "email": "dana@", "eventId": "EV102", "tickets": "1" } ],
+    "expect": { "status": "REJECTED", "error": "Email address is not valid." } },
+
+  { "id": "T08", "category": "Error feedback", "title": "Unknown event ID",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV999", "tickets": "1" } ],
+    "expect": { "status": "REJECTED", "error": "Event EV999 does not exist." } },
+
+  { "id": "T09", "category": "Repeated operation", "title": "Same email registers twice for same event",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "1" },
+               { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "1" } ],
+    "expect": { "status": "REJECTED", "error": "This email is already registered for EV102." } },
+
+  { "id": "T10", "category": "Repeated operation", "title": "Duplicate with different email letter case",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "1" },
+               { "name": "Dana Example", "email": "Dana@Example.COM", "eventId": "EV102", "tickets": "1" } ],
+    "expect": { "status": "REJECTED", "error": "This email is already registered for EV102." } },
+
+  { "id": "T11", "category": "Repeated operation", "title": "Two different users – sequential codes",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV102", "tickets": "1" },
+               { "name": "Timur Sample", "email": "timur@example.org", "eventId": "EV102", "tickets": "3" } ],
+    "expect": { "status": "CONFIRMED", "code": "EV102-0002", "remaining": 46 } },
+
+  { "id": "T12", "category": "Error feedback", "title": "Full event (0 seats left)",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "EV103", "tickets": "1" } ],
+    "expect": { "status": "REJECTED", "error": "Not enough seats: 0 left." } },
+
+  { "id": "T13", "category": "Invalid input / security", "title": "HTML/script payload in event ID",
+    "steps": [ { "name": "Dana Example", "email": "dana@example.com", "eventId": "<img src=x onerror=alert(1)>", "tickets": "1" } ],
+    "expect": { "status": "REJECTED", "error": "Event ID must look like EV123." } },
+
+  { "id": "T14", "category": "Invalid input", "title": "All fields empty",
+    "steps": [ { "name": "", "email": "", "eventId": "", "tickets": "" } ],
+    "expect": { "status": "REJECTED", "errorCount": 4 } }
+]
