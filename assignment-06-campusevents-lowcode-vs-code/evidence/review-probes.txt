@@ -1,0 +1,3 @@
+F5 name markup: {"status":"REJECTED","errors":["Name must be 2-50 letters (spaces, hyphen, apostrophe allowed)."]}
+F9 long email: CONFIRMED
+F1b tickets 3abc: CONFIRMED

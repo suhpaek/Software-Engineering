@@ -1,0 +1,9 @@
+== SAST (code-based v2): dangerous sinks ==
+app/src/view.js:1:// User-facing output layer (v2 – F3 fix: no innerHTML with data; text nodes only)
+
+== SAST v1 snapshot ==
+3
+== secrets grep ==
+no secrets found
+SCA node-red: {"info":0,"low":0,"moderate":27,"high":16,"critical":0,"total":43} deps: 488
+Admin API without auth: 200

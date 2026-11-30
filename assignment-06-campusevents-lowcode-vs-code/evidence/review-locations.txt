@@ -1,0 +1,6 @@
+src/validation.js:10:  const tickets = parseInt(raw.tickets, 10);
+src/registration.js:3:  var { validateInput } = require("./validation");
+src/registration.js:14:  const dup = state.registrations.find(r => r.eventId === eventId && r.email === email);
+src/view.js:5:    el.innerHTML = "<b>Confirmed!</b> " + result.name + ", your code is <code>" + result.code +
+src/view.js:9:    el.innerHTML = "<b>Rejected:</b><ul>" + result.errors.map(e => "<li>" + e + "</li>").join("") + "</ul>";
+src/view.js:14:  tbody.innerHTML = Object.values(state.events).map(e =>

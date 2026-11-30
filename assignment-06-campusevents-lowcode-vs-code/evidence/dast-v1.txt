@@ -1,0 +1,1 @@
+{"label":"v1","injectedImgElements":1,"scriptErrorsOrDialogs":["ALERT is not defined"]}

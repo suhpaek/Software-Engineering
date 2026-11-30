@@ -1,0 +1,30 @@
+T01 PASS  Valid registration, 2 tickets
+      observed: {"status":"CONFIRMED","code":"EV102-0001","name":"Dana Example","eventId":"EV102","tickets":2,"remaining":48}
+T02 PASS  Maximum tickets per request (4)
+      observed: {"status":"CONFIRMED","code":"EV102-0001","name":"Timur Sample","eventId":"EV102","tickets":4,"remaining":46}
+T03 PASS  Take exactly the last 2 seats
+      observed: {"status":"CONFIRMED","code":"EV101-0001","name":"Aliya Test","eventId":"EV101","tickets":2,"remaining":0}
+T04 PASS  Request 3 when only 2 seats left
+      observed: {"status":"REJECTED","errors":["Not enough seats: 2 left."]}
+T05 PASS  Tickets = 0 and tickets = 5 are rejected
+      observed: {"status":"REJECTED","errors":["Tickets must be a whole number from 1 to 4."]}
+T06 PASS  Non-integer tickets "2.5"
+      observed: {"status":"REJECTED","errors":["Tickets must be a whole number from 1 to 4."]}
+T07 PASS  Malformed email
+      observed: {"status":"REJECTED","errors":["Email address is not valid."]}
+T08 PASS  Unknown event ID
+      observed: {"status":"REJECTED","errors":["Event EV999 does not exist."]}
+T09 PASS  Same email registers twice for same event
+      observed: {"status":"REJECTED","errors":["This email is already registered for EV102."]}
+T10 PASS  Duplicate with different email letter case
+      observed: {"status":"REJECTED","errors":["This email is already registered for EV102."]}
+T11 PASS  Two different users – sequential codes
+      observed: {"status":"CONFIRMED","code":"EV102-0002","name":"Timur Sample","eventId":"EV102","tickets":3,"remaining":46}
+T12 PASS  Full event (0 seats left)
+      observed: {"status":"REJECTED","errors":["Not enough seats: 0 left."]}
+T13 PASS  HTML/script payload in event ID
+      observed: {"status":"REJECTED","errors":["Event ID must look like EV123."]}
+T14 PASS  All fields empty
+      observed: {"status":"REJECTED","errors":["Name must be 2-50 letters (spaces, hyphen, apostrophe allowed).","Email address is not valid.","Event ID must look like EV123.","Tickets must be a whole number from 1 to 4."]}
+
+code: 14/14 passed
